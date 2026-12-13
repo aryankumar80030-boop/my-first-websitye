@@ -15,6 +15,9 @@
     .top-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     .top-toast::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3.5px; width: 100%; background: #149b7e; transform-origin: left; animation: toastBar 2.6s linear forwards; }
     @keyframes toastBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    .center-alert { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.92); min-width: 210px; max-width: 300px; background: rgba(46, 48, 47, 0.94); color: #ffffff; border-radius: 16px; padding: 18px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 500; text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); z-index: 10001; opacity: 0; pointer-events: none; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .center-alert.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .center-alert svg { width: 26px; height: 26px; color: #ffffff; }
     .sub-top-bar { height: 34px; display: flex; align-items: center; margin-bottom: 10px; }
     .back-btn { border: none; background: transparent; padding: 4px 8px 4px 0; cursor: pointer; color: #181a19; display: inline-flex; align-items: center; }
     .hello-title { margin: 0 0 8px; font-size: 27px; font-weight: 800; color: #181a19; letter-spacing: -0.3px; }
@@ -64,6 +67,15 @@
 </head>
 <body>
   <div id="topToast" class="top-toast">verify code expired</div>
+
+  <div id="centerAlert" class="center-alert">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+    <span id="centerAlertText">verify code expired</span>
+  </div>
 
   <div class="screen">
     <div id="loginPanel" class="view-panel active">
@@ -291,11 +303,14 @@
     const cancelOtpBtn = document.getElementById("cancelOtpBtn");
     const confirmOtpBtn = document.getElementById("confirmOtpBtn");
     const topToast = document.getElementById("topToast");
+    const centerAlert = document.getElementById("centerAlert");
+    const centerAlertText = document.getElementById("centerAlertText");
 
     const FIVE_MINUTES_SECONDS = 5 * 60;
     const FLOW_OTP_SECONDS = 120;
     let timerInterval = null;
     let toastTimeout = null;
+    let centerAlertTimeout = null;
 
     function showPanel(panel) {
       loginPanel.classList.remove("active");
@@ -312,6 +327,15 @@
       topToast.classList.add("show");
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => { topToast.classList.remove("show"); }, 2600);
+
+      if (message === "verify code expired") {
+        centerAlertText.textContent = message;
+        centerAlert.classList.remove("show");
+        void centerAlert.offsetWidth;
+        centerAlert.classList.add("show");
+        if (centerAlertTimeout) clearTimeout(centerAlertTimeout);
+        centerAlertTimeout = setTimeout(() => { centerAlert.classList.remove("show"); }, 2000);
+      }
     }
 
     function formatMMSS(totalSeconds) {
@@ -552,3 +576,4 @@
   </script>
 </body>
 </html>
+
