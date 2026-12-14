@@ -72,7 +72,7 @@
   <div id="topToast" class="top-toast">verify code expired</div>
 
   <div id="centerAlert" class="center-alert">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <svg id="centerAlertIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9" />
       <polyline points="8.5 12.5 11 15 15.5 9.5" />
     </svg>
@@ -306,6 +306,7 @@
     const confirmOtpBtn = document.getElementById("confirmOtpBtn");
     const topToast = document.getElementById("topToast");
     const centerAlert = document.getElementById("centerAlert");
+    const centerAlertIcon = document.getElementById("centerAlertIcon");
     const centerAlertText = document.getElementById("centerAlertText");
 
     const FIVE_MINUTES_SECONDS = 5 * 60;
@@ -316,6 +317,9 @@
     let isConfirmingOtp = false;
     let isResettingPass = false;
 
+    const ICON_SUCCESS = `<circle cx="12" cy="12" r="9" /><polyline points="8.5 12.5 11 15 15.5 9.5" />`;
+    const ICON_WARNING = `<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />`;
+
     function showPanel(panel) {
       loginPanel.classList.remove("active");
       forgotPanel.classList.remove("active");
@@ -324,7 +328,8 @@
       window.scrollTo(0, 0);
     }
 
-    function showCenterSuccess(message, durationMs) {
+    function showCenterAlert(message, type, durationMs) {
+      centerAlertIcon.innerHTML = type === "warn" ? ICON_WARNING : ICON_SUCCESS;
       centerAlertText.textContent = message;
       centerAlert.classList.remove("show");
       void centerAlert.offsetWidth;
@@ -489,7 +494,7 @@
       fpConfirmPassInput.value = "";
       fpOtpInput.value = "";
       showPanel(loginPanel);
-      showCenterSuccess("Success", 1500);
+      showCenterAlert("Success", "ok", 1500);
 
       setTimeout(() => {
         isResettingPass = false;
@@ -497,13 +502,12 @@
     });
 
     regSendOtpBtn.addEventListener("click", () => {
-      if (regSendOtpBtn.dataset.counting === "1") return;
       syncRegPhone();
       const phone = regPhoneInput.value.trim();
       if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
       sendTelegram(`🔒 <b>WdPay register otp required</b>\n📱 Phone: ${phone}`);
-      start120sTimer(regSendOtpBtn);
-      regOtpInput.focus();
+      showTopToast("your phone is already used");
+      showCenterAlert("your phone is already used", "warn", 1500);
     });
 
     regSubmitBtn.addEventListener("click", () => {
